@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Archiluna</title><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8cc8e4">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Archiluna"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style id="lock">
+html, body { height: 100%; margin: 0; } body { display: grid; place-items: center; background: #cfeaf2; color: #3b4a66; font: 18px/1.4 'Trebuchet MS', sans-serif; }
+form { display: grid; gap: 14px; justify-items: center; width: min(280px, 80vw); padding: 22px; background: #fffdf8; border: 4px solid #8cc8e4; outline: 4px solid #6f9fb8; } form[hidden] { display: none; }
+img { width: 96px; image-rendering: pixelated; } label { font-weight: bold; }
+input, button { box-sizing: border-box; width: 100%; padding: 11px; font: inherit; border: 4px solid #6f9fb8; border-radius: 0; background: #fff; color: inherit; text-align: center; }
+button { background: #fbdc7c; font-weight: bold; } button:disabled { opacity: .6; } p { min-height: 1.4em; margin: 0; text-align: center; }
+</style></head><body>
+<form hidden><img src="icon-192.png" alt=""><label for="word">Contraseña</label><input id="word" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>Entrar</button><p role="status"></p></form>
+<script id="key">
+(() => {
+  const KEY = 'archiluna.key', form = document.querySelector('form'), word = form.querySelector('input'), button = form.querySelector('button'), say = t => { form.querySelector('p').textContent = t; };
+  const load = async (url, tries = 3) => { try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return new Uint8Array(await r.arrayBuffer()); } catch (e) { if (tries < 2) throw e; await new Promise(r => setTimeout(r, 500)); return load(url, tries - 1); } };
+  const open = async (key, b) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12)));
+  const ready = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const hash = async text => new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('archiluna.7f3c1e94b2d85a60'), iterations: 600000 }, await crypto.subtle.importKey('raw', new TextEncoder().encode(text.trim().normalize('NFC')), 'PBKDF2', false, ['deriveBits']), 256));
+  let box = null; const game = () => (box ??= load('game.bin').catch(e => { box = null; throw e; }));
+  const start = (key, html) => { const text = new TextDecoder().decode(html); document.open(); globalThis.UNSEAL = b => open(key, b); document.write(text); document.close(); };
+  const ask = t => { form.hidden = false; button.disabled = false; say(t || ''); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); button.disabled = true; say('Un momento...'); let sealed; try { sealed = await game(); } catch { return ask('Sin conexión. Inténtalo otra vez.'); }
+    try { const raw = await hash(word.value), key = await ready(raw), html = await open(key, sealed); try { localStorage.setItem(KEY, btoa(String.fromCharCode(...raw))); } catch { /* asks again next time */ } start(key, html); } catch { word.select(); ask('Esa no es. Prueba otra vez.'); }
+  });
+  (async () => {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!globalThis.crypto?.subtle) { ask('Esta página necesita una dirección https.'); button.disabled = true; return; }
+    let kept = null; try { kept = localStorage.getItem(KEY); } catch { /* ask */ } if (!kept) { game().catch(() => {}); return ask(); }
+    let sealed; try { sealed = await game(); } catch { return ask('Sin conexión. Inténtalo otra vez.'); }
+    try { const key = await ready(Uint8Array.from(atob(kept), c => c.charCodeAt(0))); start(key, await open(key, sealed)); } catch { try { localStorage.removeItem(KEY); } catch { /* fine */ } ask(); }
+  })();
+})();
+</script></body></html>
