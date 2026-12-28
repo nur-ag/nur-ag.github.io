@@ -1,8 +1,8 @@
 // Keeps the whole game on the device after the first visit. The voices are kept apart, by content, so an update is small:
 // a voice that hasn't changed is never fetched twice, and one that has arrived is kept even if the app is closed halfway.
-const NAME = 'archiluna-5742c5c884', KEEP = 'luna-voices', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'], VOICES = [["voice/es.mp3","3a521ac4f1",6521232],["voice/fr.mp3","913c8229cb",5078016],["voice/en.mp3","bbe622f016",4923912]];
+const NAME = 'archiluna-1266ec15c3', KEEP = 'luna-voices', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'], VOICES = [["voice/es.mp3","e4669f28e8",6542736],["voice/fr.mp3","a8a4a5ebbc",5090448],["voice/en.mp3","994363eba6",4938864]];
 // Every address gets the version on the end, so that no cache between here and the site can hand back an older file.
-const fresh = f => new Request(f + (f.includes('?') ? '' : '?v=202612281310'), { cache: 'reload' });
+const fresh = f => new Request(f + (f.includes('?') ? '' : '?v=202612281321'), { cache: 'reload' });
 async function voice([file, tag, size]) {
   const keep = await caches.open(KEEP), key = file + '?v=' + tag; if (await keep.match(key)) return;
   for (const n of await caches.keys()) { const r = n !== KEEP && (await (await caches.open(n)).match(file)); if (r && (await r.clone().blob()).size === size) return keep.put(key, r); }
