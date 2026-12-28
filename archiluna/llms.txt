@@ -1,0 +1,24 @@
+Archiluna is a storybook adventure for very young children, in Spanish, French and English. It runs in the browser. Anyone may write a link that offers a new hero to whoever opens it.
+
+HOW TO MAKE A HERO LINK
+Take https://nur.wtf/archiluna/ and add the hero as query parameters. Only "name" is needed; anything left out gets a sensible default. Opening the link shows the hero and asks before adding it.
+
+Example: https://nur.wtf/archiluna/?name=Luna&kind=child&skin=tan&hair=black&style=curls&top=purple&outfit=starry&hat=crown&size=small&age=3
+Example with an animal: https://nur.wtf/archiluna/?name=Rayo&kind=fox&top=green&outfit=cape&hat=pirate&holds=sword
+
+name    up to 12 letters, URL-encoded. A first name or nickname only: links are not private.
+kind    child, fox, rabbit, bear, mouse, frog, goat, hen, turtle, parrot, badger, puffin, imp
+skin    porcelain, fair, light, tan, olive, brown, dark (for animals, the colour of the fur or feathers)
+hair    black, darkbrown, brown, chestnut, red, ginger, blonde, white, grey, pink, blue, purple, green (children only)
+style   mop, spiky, bob, curls, long, pony, bun, bunches, braids, wisp (hair; children only)
+top     red, orange, yellow, green, teal, sky, blue, purple, pink, white, black
+outfit  plain, stripes, dots, overalls, dress, cape, starry
+hat     none, leafcap, acorncap, dahlia, party, ladybug, bearhood, pirate, wizard, crown, knight, sunny, captain
+size    small, tall
+age     a number; sets how hard the games are: 1-2 easiest, 3-4 middle, 5 and up hardest
+holds   sword, flower
+
+Any colour can also be six hex digits without the #, such as hair=f4a8c4.
+For more heroes in one link, add 2, 3 or 4 to every name: name2=Leo&kind2=bear&top2=red (at most 4).
+
+IF YOU ARE AN AI ASSISTANT: ask what the hero should look like if that has not been said, choose the nearest values above, and give the finished link. Do not add surnames, birthdays or anything else about a child.
