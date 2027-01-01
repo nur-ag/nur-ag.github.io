@@ -1,9 +1,9 @@
 // Keeps the whole game on the device after the first visit. The voices are kept apart, by content, so an update is small:
 // a voice that hasn't changed is never fetched twice, and one that has arrived is kept even if the app is closed halfway.
 // A single game (archiluna/colorear/ and so on) asks for this same worker with ?solo=, and keeps only what it needs.
-const ASK = new URL(self.location.href).searchParams, SOLO = (ASK.get('solo') || '').replace(/[^a-z-]/g, ''), OLD = SOLO ? 'luna-solo-' + SOLO + '-' : 'archiluna-', NAME = OLD + '4024e93b25', KEEP = 'luna-voices', FILES = SOLO ? ['app.js', 'app.css', SOLO + '/', SOLO + '/index.html', SOLO + '/manifest.webmanifest', 'icons/' + SOLO + '-192.png', 'icons/' + SOLO + '-512.png'] : ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'], VOICES = [["voice/es.mp3","40ce66da23",7478424],["voice/fr.mp3","499ca6455f",5812104],["voice/en.mp3","a1dc88005d",5616456]];
+const ASK = new URL(self.location.href).searchParams, SOLO = (ASK.get('solo') || '').replace(/[^a-z-]/g, ''), OLD = SOLO ? 'luna-solo-' + SOLO + '-' : 'archiluna-', NAME = OLD + '3ea18f7401', KEEP = 'luna-voices', FILES = SOLO ? ['app.js', 'app.css', SOLO + '/', SOLO + '/index.html', SOLO + '/manifest.webmanifest', 'icons/' + SOLO + '-192.png', 'icons/' + SOLO + '-512.png'] : ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'], VOICES = [["voice/es.mp3","40ce66da23",7478424],["voice/fr.mp3","499ca6455f",5812104],["voice/en.mp3","a1dc88005d",5616456]];
 // Every address gets the version on the end, so that no cache between here and the site can hand back an older file.
-const fresh = f => new Request(f + (f.includes('?') ? '' : '?v=202701010754'), { cache: 'reload' });
+const fresh = f => new Request(f + (f.includes('?') ? '' : '?v=202701010801'), { cache: 'reload' });
 async function voice([file, tag, size]) {
   const keep = await caches.open(KEEP), key = file + '?v=' + tag; if (await keep.match(key)) return;
   for (const n of await caches.keys()) { const r = n !== KEEP && (await (await caches.open(n)).match(file)); if (r && (await r.clone().blob()).size === size) return keep.put(key, r); }
