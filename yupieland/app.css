@@ -34,6 +34,7 @@ h1, h2, h3, h4, b { font-weight: 400; }
 @keyframes shout { 0% { transform: scale(.2); } 18% { transform: scale(1.15); } 30%, 70% { transform: scale(1); opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
 #ask { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 130px); line-height: 1.2; }
 #ask span:empty { display: none; }
+#ask .ok { color: #4f9a5c; }
 #ask { padding: 0 6px; }
 #ask canvas { flex: none; image-rendering: pixelated; }
 #tally { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 5px; }
@@ -48,6 +49,15 @@ h1, h2, h3, h4, b { font-weight: 400; }
 #book { position: absolute; right: 8px; top: 60px; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
 #quit { position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
 #quit:not([hidden]) ~ #tally, #ui:has(#quit:not([hidden])) #tally { top: 62px; }
+#make { position: absolute; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 60px; height: 60px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
+#make canvas { display: block; image-rendering: pixelated; }
+#make:active { transform: translateY(2px); }
+.talking #make, .trayed #make { visibility: hidden; }
+#tray.bin .back, #tray.bin .row > * { visibility: hidden; }
+#tray.bin::after { content: ''; position: absolute; inset: 8px; border: 8px solid transparent; border-image: var(--btn-pink) 33.34% fill / 16px; }
+#tray .away { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; }
+#tray.over .away { transform: translateY(6px); }
+#tray.bin.over::after { border-image-source: var(--btn-gold); }
 #quit canvas { display: block; image-rendering: pixelated; }
 #book canvas { display: block; image-rendering: pixelated; }
 #book.fresh { animation: nod .35s 12 alternate; }
@@ -131,14 +141,17 @@ fieldset legend:empty { display: none; }
 #hint canvas { image-rendering: pixelated; }
 #hint b { line-height: 1; color: #c0647c; }
 #hint:active { transform: scale(.95); }
-.talking #hint, .drawer #hint, .talking #tray { visibility: hidden; }
+.talking #hint, .trayed #hint, .talking #tray { visibility: hidden; }
 #tray { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: #fffdf8e6; border-top: 4px solid #b9e0ec; pointer-events: auto; }
 #tray .row { position: relative; display: flex; gap: 6px; overflow: auto hidden; overscroll-behavior: contain; touch-action: pan-x; padding: 6px 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 #tray .row::-webkit-scrollbar { display: none; }
-#tray .up { background: #e4f2f8; border-bottom: 2px solid #b9e0ec; }
+#tray { display: flex; }
+#tray[hidden] { display: none; }
+#tray .row { flex: 1 1 auto; min-width: 0; }
+#tray .back { margin: 6px 0 6px 8px; }
 .trayed #hint { bottom: 84px; }
-#tray .row:not(.up) { justify-content: center; }
-#tray .row:not(.up) button { flex: 1 1 0; min-width: 0; max-width: 78px; overflow: hidden; }
+#tray .row.low { justify-content: center; }
+#tray .row.low button { flex: 1 1 0; min-width: 0; max-width: 78px; }
 #tray button { flex: none; width: 62px; height: 62px; border: 8px solid transparent; border-image: var(--btn) 33.34% fill / 16px; background: none; display: grid; place-items: center; padding: 0; cursor: pointer; }
 #tray button.on { border-image-source: var(--btn-gold); }
 #tray canvas { image-rendering: pixelated; }
