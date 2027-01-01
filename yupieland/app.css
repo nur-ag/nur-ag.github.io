@@ -159,3 +159,5 @@ fieldset legend:empty { display: none; }
 .pin { max-width: 340px; } .pin button { pointer-events: auto; font-size: 17px; } .pin ol { margin: 10px 0 0; padding: 10px 14px 10px 34px; text-align: left; background: #fffdf4; color: #56688f; border-radius: 10px; font-size: 17px; }
 #title .solo h1 { font: 700 clamp(38px, 12vw, 64px)/1 Almendra, Georgia, serif; color: #ffe9a8; text-shadow: 0 3px 0 #56688f, 2px 0 0 #56688f, -2px 0 0 #56688f, 0 -2px 0 #56688f; }
 #title .solo .pin button { border: 0; border-radius: 10px; padding: 8px 14px; background: #fbdc7c; color: #4a4468; font-family: inherit; font-weight: 700; box-shadow: 0 3px 0 #d8a850; }
+
+.ask { margin: 8px 0 0; padding: 10px 14px; background: #fff6e0; border-left: 5px solid #f8c060; border-radius: 8px; }
