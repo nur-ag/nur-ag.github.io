@@ -129,7 +129,7 @@ fieldset legend:empty { display: none; }
 #page > canvas { position: absolute; left: 0; top: 0; touch-action: none; image-rendering: pixelated; }
 #page > .ink { width: 100%; height: 100%; pointer-events: none; image-rendering: auto; }
 #leave { left: 6px; top: 6px; }
-#pointer { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; }
+#pointer { position: absolute; left: 0; top: 0; transform-origin: 0 0; z-index: 8; pointer-events: none; }
 #pointer canvas { image-rendering: pixelated; margin: -4px 0 0 -4px; }
 #voices { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 2px 12px; border: 2px solid #6f9fb8; font-size: 14px; white-space: nowrap; background: linear-gradient(90deg, #ffe08a var(--p, 0%), #fff var(--p, 0%)); }
 @media (min-width: 900px) and (min-height: 600px) { html { font-size: 20px; } #line { font-size: 27px; } #name { font-size: 25px; } #talkbox { width: min(860px, calc(100% - 40px)); min-height: 150px; bottom: 22px; } #face { width: 116px; } #face { height: 108px; } #hint {  left: 14px; bottom: 16px; } #hint:active { transform: scale(1.28); } #gear, #leave, #again { width: 66px; height: 66px; } #gear { right: 14px; top: 14px; } #ask { font-size: 24px; } #ask canvas { height: 62px; } #tray button { width: 78px; height: 78px; } #tray canvas { max-width: 58px; max-height: 58px; height: 58px; } .hero { width: 210px; font-size: 27px; } .hero canvas {  } #title p { font-size: 26px; } #pointer canvas { width: 60px; } #tally i { width: 30px; height: 30px; } }
