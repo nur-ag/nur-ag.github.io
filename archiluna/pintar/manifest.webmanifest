@@ -1,0 +1,47 @@
+{
+ "name": "Pintar",
+ "short_name": "Pintar",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#cfeaf2",
+ "theme_color": "#8cc8e4",
+ "categories": [
+  "games",
+  "kids",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "../icons/pintar-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pintar-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../icons/pintar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/pintar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

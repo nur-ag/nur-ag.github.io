@@ -1,0 +1,47 @@
+{
+ "name": "Puertas que giran",
+ "short_name": "Puertas que giran",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#cfeaf2",
+ "theme_color": "#8cc8e4",
+ "categories": [
+  "games",
+  "kids",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "../icons/puertas-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/puertas-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../icons/puertas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/puertas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

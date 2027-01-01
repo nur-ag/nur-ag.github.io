@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><base href="../">
+<title>Idiomas</title>
+<script>if (location.protocol === "http:" && location.hostname.endsWith("nur.wtf")) location.replace("https:" + location.href.slice(5));</script><meta name="robots" content="noindex"><meta name="description" content="A storybook adventure for very young children. To make a link that adds a hero, read llms.txt next to this page, or the text at the top of the page body."><link rel="alternate" type="text/plain" title="How to make a hero link" href="llms.txt">
+<meta name="claude:search" content="Archiluna, a gentle 3D storybook role-playing game for very young children, in Spanish, French and English with recorded voices. Two little heroes walk around pastel islands, enter houses, find secret buttons, build their own island, tickle cheeky imps, hit a piñata, and play drawing, counting, alphabet and picture games. Touch, keyboard and controller. No way to lose. In the style of 1990s console RPGs with chiptune music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#8cc8e4">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Idiomas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="idiomas/manifest.webmanifest"><link rel="apple-touch-icon" href="icons/idiomas-192.png"><link rel="icon" href="icons/idiomas-192.png"><link rel="stylesheet" href="app.css?v=202701010754">
+</head>
+<body>
+
+<main id="app">
+  <div id="loading"><h1>Idiomas</h1><div><i id="bar"></i></div><span id="note"></span></div>
+  <canvas id="view" aria-label="Archiluna"></canvas>
+  <div id="ui">
+    <div id="tally" hidden></div>
+    <div id="ask" class="framed" hidden aria-live="polite"></div>
+    <div id="place" aria-live="polite"></div>
+    <button id="hint" class="framed" type="button" data-label="hint" hidden></button>
+    <div id="tray" hidden></div>
+    <div id="lang" hidden><h1>Archiluna</h1><div id="flags"></div></div>
+    <div id="title" hidden>
+      <div><h1>Archiluna</h1><h2 data-t="chapter"></h2></div>
+      <div><p data-t="who"></p><div id="heroes"></div><p id="holdnote" data-t="hold"></p></div>
+      <button id="langs" type="button" data-label="language"></button>
+    </div>
+    <div id="board" hidden><div id="page" class="framed"><canvas></canvas><canvas class="ink"></canvas><button id="again" type="button" data-label="againB"></button><button id="leave" type="button" data-label="back"></button></div></div>
+    <div id="talk" hidden><div id="talkbox" class="framed"><div id="face"></div><div id="name"></div><p id="line" aria-live="polite"></p></div></div>
+    <div id="voices" hidden><span data-t="loading"></span></div>
+    <button id="gear" type="button" data-label="hold"></button>
+    <div id="pointer" hidden></div>
+    <div id="nap" hidden></div>
+  </div>
+  <div id="panel" hidden role="dialog" data-label="grown"><header><h2 data-t="grown"></h2><button id="close" type="button" data-t="back"></button></header><form id="form" onsubmit="return false"></form></div>
+</main>
+<script>PLAY = "pairs";</script>
+<script src="app.js?v=202701010754"></script>
+
+</body>
+</html>
