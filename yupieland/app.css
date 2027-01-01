@@ -50,6 +50,7 @@ h1, h2, h3, h4, b { font-weight: 400; }
 #quit { position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
 #quit:not([hidden]) ~ #tally, #ui:has(#quit:not([hidden])) #tally { top: 62px; }
 #make { position: absolute; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 60px; height: 60px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
+#make.left { right: auto; left: 8px; }
 #make canvas { display: block; image-rendering: pixelated; }
 #make:active { transform: translateY(2px); }
 .talking #make, .trayed #make { visibility: hidden; }
