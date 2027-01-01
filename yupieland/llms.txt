@@ -13,7 +13,7 @@ hair    black, darkbrown, brown, chestnut, red, ginger, blonde, white, grey, pin
 style   mop, spiky, bob, curls, long, pony, bun, bunches, braids, wisp (hair; children only)
 top     red, orange, yellow, green, teal, sky, blue, purple, pink, white, black
 outfit  plain, stripes, dots, overalls, dress, cape, starry
-hat     none, leafcap, acorncap, dahlia, party, ladybug, bearhood, pirate, wizard, crown, knight, sunny, captain
+hat     none, leafcap, acorncap, dahlia, party, ladybug, bearhood, pirate, wizard, crown, knight, sunny, captain, feelers
 head    round, tall, wide, square, big
 eyes    open, big, dot, lash, sleepy, star, shut, happy, wide, wink, heart
 mouth   smile, grin, tooth, cat, tongue, flat, open, o, frown, teeth
