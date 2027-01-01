@@ -1,10 +1,10 @@
-Archiluna is a storybook adventure for very young children, in Spanish, French and English. It runs in the browser. Anyone may write a link that offers a new hero to whoever opens it.
+Yupieland is a storybook adventure for very young children, in Spanish, French and English. It runs in the browser. Anyone may write a link that offers a new hero to whoever opens it.
 
 HOW TO MAKE A HERO LINK
-Take https://nur.wtf/archiluna/ and add the hero as query parameters. Only "name" is needed; anything left out gets a sensible default. Opening the link shows the hero and asks before adding it.
+Take https://nur.wtf/yupieland/ and add the hero as query parameters. Only "name" is needed; anything left out gets a sensible default. Opening the link shows the hero and asks before adding it.
 
-Example: https://nur.wtf/archiluna/?name=Luna&kind=child&skin=tan&hair=black&style=curls&top=purple&outfit=starry&hat=crown&size=small&age=3
-Example with an animal: https://nur.wtf/archiluna/?name=Rayo&kind=fox&top=green&outfit=cape&hat=pirate&holds=sword
+Example: https://nur.wtf/yupieland/?name=Luna&kind=child&skin=tan&hair=black&style=curls&top=purple&outfit=starry&hat=crown&size=small&age=3
+Example with an animal: https://nur.wtf/yupieland/?name=Rayo&kind=fox&top=green&outfit=cape&hat=pirate&holds=sword
 
 name    up to 12 letters, URL-encoded. A first name or nickname only: links are not private.
 kind    child, fox, rabbit, bear, mouse, frog, goat, hen, turtle, parrot, badger, puffin, imp
